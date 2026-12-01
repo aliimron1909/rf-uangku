@@ -3,6 +3,7 @@ import { formatDate, formatDateTime } from './dates'
 import { formatRupiahForPdf } from './format'
 import { computeTotals } from './analytics'
 import { categoryLabel } from './categoryTree'
+import { downloadBlob } from './download'
 
 /** jsPDF's built-in Helvetica only renders basic Latin characters. */
 function pdfSafe(value: string): string {
@@ -171,5 +172,5 @@ export async function downloadReportPdf(options: ReportPdfOptions): Promise<void
 
   const safeStart = options.start.replace(/-/g, '')
   const safeEnd = options.end.replace(/-/g, '')
-  doc.save(`Laporan-RF-Uangku-${safeStart}-sd-${safeEnd}.pdf`)
+  downloadBlob(doc.output('blob'), `Laporan-RF-Uangku-${safeStart}-sd-${safeEnd}.pdf`)
 }

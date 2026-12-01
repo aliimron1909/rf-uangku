@@ -18,6 +18,7 @@ public class MainActivity extends BridgeActivity {
         registerPlugin(RfSystemBarsPlugin.class);
         registerPlugin(RfUpdatePlugin.class);
         registerPlugin(RfDiagPlugin.class);
+        registerPlugin(RfFilePlugin.class);
         super.onCreate(savedInstanceState);
         setupEdgeToEdge();
         try {
