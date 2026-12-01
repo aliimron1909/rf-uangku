@@ -1,4 +1,5 @@
 import { db } from './db'
+import { downloadBlob } from '../lib/download'
 import type {
   Account,
   BackupData,
@@ -687,16 +688,7 @@ export async function restoreBackup(data: BackupData): Promise<void> {
   )
 }
 
-export function downloadBlob(blob: Blob, filename: string): void {
-  const url = URL.createObjectURL(blob)
-  const anchor = document.createElement('a')
-  anchor.href = url
-  anchor.download = filename
-  document.body.appendChild(anchor)
-  anchor.click()
-  anchor.remove()
-  window.setTimeout(() => URL.revokeObjectURL(url), 1500)
-}
+export { downloadBlob }
 
 export function downloadJson(data: unknown, filename: string): void {
   downloadBlob(

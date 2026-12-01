@@ -175,9 +175,11 @@ jobs:
           python3 - <<'PY'
           p = 'android-native/app/src/main/res/xml/file_paths.xml'
           s = open(p).read()
-          if 'cache-path' not in s:
+          if 'rf_updates' not in s:
               s = s.replace('</paths>', '    <cache-path name="rf_updates" path="updates/" />\n</paths>', 1)
-              open(p, 'w').write(s)
+          if 'rf_exports' not in s:
+              s = s.replace('</paths>', '    <cache-path name="rf_exports" path="exports/" />\n</paths>', 1)
+          open(p, 'w').write(s)
           PY
           cat android-native/app/src/main/res/xml/file_paths.xml
           grep -c "fileprovider" android-native/app/src/main/AndroidManifest.xml
