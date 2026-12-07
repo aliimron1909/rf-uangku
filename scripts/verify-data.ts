@@ -130,6 +130,7 @@ import { isKnownIcon as isKnownCategoryIcon } from '../src/lib/icons'
 import { mergePending, parseBankNotification, parseIdrAmount } from '../src/lib/bankNotif'
 import { trendSummary, widgetTexts } from '../src/lib/nativeWidget'
 import { dueWhen, widgetDues } from '../src/lib/widgetDue'
+import { sortOldestFirst } from '../src/lib/pdf'
 import { extractNativeUrl } from '../src/lib/native'
 import { planReminderTimes, shouldRemindToday } from '../src/lib/dailyReminder'
 import { moveCategory } from '../src/db/categories'
@@ -1997,6 +1998,16 @@ async function main() {
     assert.equal(readReceiptResult({ total: 'abc' }, '2026-11-17'), null)
     assert.equal(readReceiptResult({ total: 5000, date: '2030-01-01' }, '2026-11-17')?.occurredAt, '2026-11-17')
     assert.equal(readReceiptResult({ total: 5000, date: 'kemarin' }, '2026-11-17')?.occurredAt, '2026-11-17')
+  }
+
+  // Urutan PDF laporan: terlama di atas
+  {
+    const pdfTx = (id: string, occurredAt: string, createdAt: string) => ({
+      id, type: 'expense' as const, amount: 1, accountId: 'a', categoryId: 'c', occurredAt, createdAt, updatedAt: createdAt,
+    })
+    const input = [pdfTx('c', '2026-12-06', '2026-12-06T10:00'), pdfTx('a', '2026-11-15', '2026-11-15T08:00'), pdfTx('b2', '2026-12-01', '2026-12-01T09:00'), pdfTx('b1', '2026-12-01', '2026-12-01T08:00')]
+    assert.deepEqual(sortOldestFirst(input).map((t) => t.id), ['a', 'b1', 'b2', 'c'])
+    assert.deepEqual(input.map((t) => t.id), ['c', 'a', 'b2', 'b1']) // data asli tidak berubah
   }
 
   // Widget jatuh tempo
