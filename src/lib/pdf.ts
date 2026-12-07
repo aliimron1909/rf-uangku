@@ -22,7 +22,15 @@ interface ReportPdfOptions {
   userName?: string
 }
 
-export async function downloadReportPdf(options: ReportPdfOptions): Promise<void> {
+/** Urutan di PDF: transaksi terlama di atas, terbaru di bawah (tanggal sama: urut waktu dibuat). */
+export function sortOldestFirst(transactions: Transaction[]): Transaction[] {
+  return [...transactions].sort(
+    (a, b) => a.occurredAt.localeCompare(b.occurredAt) || a.createdAt.localeCompare(b.createdAt),
+  )
+}
+
+export async function downloadReportPdf(rawOptions: ReportPdfOptions): Promise<void> {
+  const options = { ...rawOptions, transactions: sortOldestFirst(rawOptions.transactions) }
   const { jsPDF } = await import('jspdf')
   const { default: autoTable } = await import('jspdf-autotable')
 
@@ -116,6 +124,8 @@ export async function downloadReportPdf(options: ReportPdfOptions): Promise<void
       ],
     ],
     theme: 'grid',
+    // Total keseluruhan cukup tampil sekali, di halaman terakhir (bukan subtotal per halaman).
+    showFoot: 'lastPage',
     styles: {
       font: 'helvetica',
       fontSize: 7.5,
