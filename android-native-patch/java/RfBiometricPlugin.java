@@ -3,6 +3,7 @@ package com.rf_uangku.app;
 import android.content.Context;
 import android.content.pm.PackageManager;
 import android.hardware.biometrics.BiometricManager;
+import android.hardware.biometrics.BiometricManager.Authenticators;
 import android.hardware.biometrics.BiometricPrompt;
 import android.os.Build;
 import android.os.CancellationSignal;
@@ -13,7 +14,7 @@ import com.getcapacitor.PluginMethod;
 import com.getcapacitor.annotation.CapacitorPlugin;
 import java.util.concurrent.atomic.AtomicBoolean;
 
-/** Fingerprint/biometrik asli Android (BiometricPrompt) untuk membuka kunci aplikasi. */
+/** Sidik jari dan face unlock lewat BiometricPrompt Android untuk membuka kunci aplikasi. */
 @CapacitorPlugin(name = "RfBiometric")
 public class RfBiometricPlugin extends Plugin {
     @PluginMethod
@@ -21,7 +22,13 @@ public class RfBiometricPlugin extends Plugin {
         JSObject result = new JSObject();
         boolean ok = false;
         Context context = getContext();
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
+            // Strong + Weak: sidik jari, dan face unlock (kebanyakan HP memakai kelas Weak).
+            BiometricManager manager = context.getSystemService(BiometricManager.class);
+            ok = manager != null
+                && manager.canAuthenticate(Authenticators.BIOMETRIC_STRONG | Authenticators.BIOMETRIC_WEAK)
+                    == BiometricManager.BIOMETRIC_SUCCESS;
+        } else if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
             BiometricManager manager = context.getSystemService(BiometricManager.class);
             ok = manager != null && manager.canAuthenticate() == BiometricManager.BIOMETRIC_SUCCESS;
         } else if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
@@ -44,11 +51,14 @@ public class RfBiometricPlugin extends Plugin {
         getActivity().runOnUiThread(() -> {
             try {
                 Context context = getContext();
-                BiometricPrompt prompt = new BiometricPrompt.Builder(context)
+                BiometricPrompt.Builder builder = new BiometricPrompt.Builder(context)
                     .setTitle(title)
                     .setSubtitle(subtitle)
-                    .setNegativeButton(negative, context.getMainExecutor(), (dialog, which) -> finish(call, done, false, "Dibatalkan."))
-                    .build();
+                    .setNegativeButton(negative, context.getMainExecutor(), (dialog, which) -> finish(call, done, false, "Dibatalkan."));
+                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
+                    builder.setAllowedAuthenticators(Authenticators.BIOMETRIC_STRONG | Authenticators.BIOMETRIC_WEAK);
+                }
+                BiometricPrompt prompt = builder.build();
                 prompt.authenticate(new CancellationSignal(), context.getMainExecutor(), new BiometricPrompt.AuthenticationCallback() {
                     @Override
                     public void onAuthenticationSucceeded(BiometricPrompt.AuthenticationResult result) {

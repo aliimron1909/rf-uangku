@@ -190,7 +190,7 @@ export async function registerBiometric(): Promise<BiometricRecord> {
   }
 
   if (nativeBiometric()) {
-    const confirmed = await nativeAuthenticate('Tempelkan jari untuk mengaktifkan fingerprint')
+    const confirmed = await nativeAuthenticate('Pindai sidik jari atau wajah untuk mengaktifkan')
     if (!confirmed.ok) throw new Error(confirmed.error)
     const record: BiometricRecord = {
       credentialId: 'native',
