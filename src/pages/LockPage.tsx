@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { Fingerprint, KeyRound, LockKeyhole, ShieldCheck } from 'lucide-react'
 import { useLock } from '../contexts/LockContext'
 import { isValidPin } from '../lib/pin'
@@ -110,6 +110,28 @@ export function LockPage() {
     }
   }
 
+  // Langsung minta sidik jari / wajah saat layar kunci tampil, dan lagi setiap aplikasi kembali dibuka.
+  const busyRef = useRef(false)
+  const unlockRef = useRef(handleBiometricUnlock)
+  unlockRef.current = handleBiometricUnlock
+  const canAutoUnlock = biometricEnabled && biometricSupported && !needsSetup && !showBiometricSetup
+  useEffect(() => {
+    if (!canAutoUnlock) return
+    const run = () => {
+      if (busyRef.current || document.visibilityState !== 'visible') return
+      busyRef.current = true
+      void unlockRef.current().finally(() => {
+        // Beri jeda agar penutupan jendela pindai tidak langsung memicu pindai ulang.
+        window.setTimeout(() => {
+          busyRef.current = false
+        }, 1500)
+      })
+    }
+    run()
+    document.addEventListener('visibilitychange', run)
+    return () => document.removeEventListener('visibilitychange', run)
+  }, [canAutoUnlock])
+
   return (
     <div className="relative flex min-h-dvh items-center justify-center overflow-hidden bg-slate-950 px-4 py-10">
       <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(16,185,129,0.28),transparent_55%),radial-gradient(circle_at_bottom_left,rgba(13,148,136,0.22),transparent_50%)]" />
@@ -181,7 +203,7 @@ export function LockPage() {
                 onClick={handleEnableBiometric}
               >
                 <Fingerprint className="h-4 w-4" />
-                Aktifkan fingerprint
+                Aktifkan sidik jari / wajah
               </Button>
               <Button
                 type="button"
