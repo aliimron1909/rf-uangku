@@ -344,7 +344,7 @@ export function SettingsPage() {
     setBiometricSaving(true)
     try {
       await setupBiometric()
-      toast('Fingerprint berhasil diaktifkan.')
+      toast('Sidik jari / wajah berhasil diaktifkan.')
     } catch (caught) {
       toast(errorMessage(caught), 'error')
     } finally {
@@ -354,7 +354,7 @@ export function SettingsPage() {
 
   function handleDisableBiometric() {
     disableBiometric()
-    toast('Fingerprint dinonaktifkan. PIN tetap bisa dipakai.')
+    toast('Sidik jari / wajah dinonaktifkan. PIN tetap bisa dipakai.')
   }
 
   async function handleExportJson() {
@@ -587,7 +587,7 @@ export function SettingsPage() {
             </div>
             <div>
               <p className="text-sm font-bold text-slate-800 dark:text-slate-100">
-                {biometricEnabled ? 'Fingerprint aktif' : 'Fingerprint belum aktif'}
+                {biometricEnabled ? 'Sidik jari / wajah aktif' : 'Sidik jari / wajah belum aktif'}
               </p>
               {!biometricSupported && (
                 <p className="text-xs text-slate-500 dark:text-slate-400">Tidak didukung di perangkat ini.</p>
@@ -631,7 +631,7 @@ export function SettingsPage() {
           </div>
         </div>
         <p className="mt-3 rounded-xl bg-amber-50 px-3 py-2 text-[11px] leading-relaxed text-amber-800 dark:bg-amber-950/40 dark:text-amber-200">
-          Lupa PIN? Dari layar kunci, pilih “Lupa PIN?” untuk mereset PIN dan fingerprint. Data
+          Lupa PIN? Dari layar kunci, pilih “Lupa PIN?” untuk mereset PIN dan sidik jari / wajah. Data
           transaksi tetap tersimpan. Jangan bagikan perangkat dalam keadaan terbuka.
         </p>
       </Section>

@@ -103,7 +103,7 @@ export function LockPage() {
     try {
       const result = await unlockWithBiometric()
       if (!result.ok) {
-        setBiometricError(result.error ?? 'Fingerprint gagal. Gunakan PIN.')
+        setBiometricError(result.error ?? 'Sidik jari / wajah gagal. Gunakan PIN.')
       }
     } finally {
       setBiometricLoading(false)
@@ -138,14 +138,14 @@ export function LockPage() {
             <div>
               <h2 className="text-base font-bold text-slate-900 dark:text-slate-100">
                 {showBiometricSetup
-                  ? 'Aktifkan fingerprint'
+                  ? 'Aktifkan sidik jari / wajah'
                   : needsSetup
                     ? 'Buat PIN aplikasi'
                     : 'Masukkan PIN'}
               </h2>
               <p className="text-xs text-slate-500 dark:text-slate-400">
                 {showBiometricSetup
-                  ? 'Buka aplikasi lebih cepat dengan sidik jari. PIN tetap jadi cadangan.'
+                  ? 'Buka aplikasi lebih cepat dengan sidik jari atau wajah. PIN tetap jadi cadangan.'
                   : needsSetup
                     ? 'PIN melindungi tampilan aplikasi di perangkat ini.'
                     : 'Buka RF Uangku untuk melihat data keuanganmu.'}
@@ -159,9 +159,9 @@ export function LockPage() {
                 <div className="flex items-start gap-3">
                   <Fingerprint className="mt-0.5 h-5 w-5 shrink-0" />
                   <div className="space-y-1">
-                    <p className="font-semibold">Daftarkan fingerprint sekarang?</p>
+                    <p className="font-semibold">Daftarkan sidik jari / wajah sekarang?</p>
                     <p className="text-xs leading-relaxed text-emerald-800/80 dark:text-emerald-200/80">
-                      Android akan meminta sidik jari. Data biometrik tidak pernah disimpan
+                      Android akan meminta sidik jari atau wajah. Data biometrik tidak pernah disimpan
                       aplikasi; yang disimpan hanya credential publik di perangkat ini.
                     </p>
                   </div>
