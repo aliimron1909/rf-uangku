@@ -1,7 +1,7 @@
 import { Link, useLocation } from 'react-router-dom'
 import { format } from 'date-fns'
 import { id as localeId } from 'date-fns/locale'
-import { Lock, Moon, Sun } from 'lucide-react'
+import { Calculator, Lock, Moon, Sun } from 'lucide-react'
 import { pageTitle } from './nav'
 import { useTheme } from '../../contexts/ThemeContext'
 import { useLock } from '../../contexts/LockContext'
@@ -39,6 +39,14 @@ export function Topbar() {
 
         <div className="flex items-center gap-1.5">
           <SyncIndicator />
+          <Link
+            to="/calculator"
+            className="flex h-9 w-9 items-center justify-center rounded-xl text-slate-500 transition hover:bg-slate-100 hover:text-slate-800 dark:text-slate-400 dark:hover:bg-slate-800 dark:hover:text-slate-100"
+            aria-label="Kalkulator"
+            title="Kalkulator"
+          >
+            <Calculator className="h-5 w-5" />
+          </Link>
           <button
             type="button"
             onClick={toggleTheme}
