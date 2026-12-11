@@ -27,5 +27,6 @@ export function pageTitle(pathname: string): string {
   if (pathname.startsWith('/planning')) return 'Rencana'
   if (pathname.startsWith('/reports')) return 'Laporan'
   if (pathname.startsWith('/settings')) return 'Pengaturan'
+  if (pathname.startsWith('/calculator')) return 'Kalkulator'
   return 'Dashboard'
 }

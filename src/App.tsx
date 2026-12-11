@@ -24,6 +24,9 @@ const ReportsPage = lazy(() =>
 const SettingsPage = lazy(() =>
   import('./pages/SettingsPage').then((module) => ({ default: module.SettingsPage })),
 )
+const CalculatorPage = lazy(() =>
+  import('./pages/CalculatorPage').then((module) => ({ default: module.CalculatorPage })),
+)
 const NotFoundPage = lazy(() =>
   import('./pages/NotFoundPage').then((module) => ({ default: module.NotFoundPage })),
 )
@@ -48,6 +51,7 @@ function AppContent() {
               <Route path="/transactions" element={<TransactionsPage />} />
               <Route path="/planning" element={<PlanningPage />} />
               <Route path="/reports" element={<ReportsPage />} />
+              <Route path="/calculator" element={<CalculatorPage />} />
               <Route path="/settings" element={<SettingsPage />} />
               <Route path="*" element={<NotFoundPage />} />
             </Route>

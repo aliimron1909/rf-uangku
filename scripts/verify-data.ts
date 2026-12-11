@@ -131,6 +131,7 @@ import { mergePending, parseBankNotification, parseIdrAmount } from '../src/lib/
 import { trendSummary, widgetTexts } from '../src/lib/nativeWidget'
 import { dueWhen, widgetDues } from '../src/lib/widgetDue'
 import { sortOldestFirst } from '../src/lib/pdf'
+import { evaluate as calcEvaluate, prettyExpression as calcPretty, resultToRaw as calcRaw } from '../src/lib/calc'
 import { extractNativeUrl } from '../src/lib/native'
 import { planReminderTimes, shouldRemindToday } from '../src/lib/dailyReminder'
 import { moveCategory } from '../src/db/categories'
@@ -2008,6 +2009,29 @@ async function main() {
     const input = [pdfTx('c', '2026-12-06', '2026-12-06T10:00'), pdfTx('a', '2026-11-15', '2026-11-15T08:00'), pdfTx('b2', '2026-12-01', '2026-12-01T09:00'), pdfTx('b1', '2026-12-01', '2026-12-01T08:00')]
     assert.deepEqual(sortOldestFirst(input).map((t) => t.id), ['a', 'b1', 'b2', 'c'])
     assert.deepEqual(input.map((t) => t.id), ['c', 'a', 'b2', 'b1']) // data asli tidak berubah
+  }
+
+  // Kalkulator
+  {
+    assert.equal(calcEvaluate('25000+15000*2'), 55000)
+    assert.equal(calcEvaluate('(1+2)*3'), 9)
+    assert.equal(calcEvaluate('100000+10%'), 110000)
+    assert.equal(calcEvaluate('1000-10%'), 900)
+    assert.equal(calcEvaluate('200000*10%'), 20000)
+    assert.equal(calcEvaluate('50%'), 0.5)
+    assert.equal(calcEvaluate('-5+10'), 5)
+    assert.equal(calcEvaluate('10-20'), -10)
+    assert.equal(calcEvaluate('1.500+500'), 2000)
+    assert.equal(calcEvaluate('2,5*2'), 5)
+    assert.equal(calcEvaluate('12×3÷4−1'), 8)
+    assert.equal(calcEvaluate('0,1+0,2'), 0.3)
+    assert.equal(calcEvaluate('10/0'), null)
+    assert.equal(calcEvaluate('5+'), null)
+    assert.equal(calcEvaluate('(2+3'), null)
+    assert.equal(calcEvaluate(''), null)
+    assert.equal(calcEvaluate('abc'), null)
+    assert.equal(calcRaw(2.5), '2,5')
+    assert.equal(calcPretty('1500000+2,5*3'), '1.500.000+2,5×3')
   }
 
   // Widget jatuh tempo
