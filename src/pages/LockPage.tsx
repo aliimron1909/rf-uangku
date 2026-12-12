@@ -133,8 +133,8 @@ export function LockPage() {
   }, [canAutoUnlock])
 
   return (
-    <div className="relative flex min-h-dvh items-center justify-center overflow-hidden bg-slate-950 px-4 py-10">
-      <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(16,185,129,0.28),transparent_55%),radial-gradient(circle_at_bottom_left,rgba(13,148,136,0.22),transparent_50%)]" />
+    <div className="relative flex min-h-dvh items-center justify-center overflow-hidden bg-slate-100 px-4 py-10 dark:bg-slate-950">
+      <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(16,185,129,0.22),transparent_55%),radial-gradient(circle_at_bottom_left,rgba(13,148,136,0.16),transparent_50%)] dark:bg-[radial-gradient(circle_at_top_right,rgba(16,185,129,0.28),transparent_55%),radial-gradient(circle_at_bottom_left,rgba(13,148,136,0.22),transparent_50%)]" />
       <div className="relative w-full max-w-sm">
         <div className="mb-6 text-center">
           <img
@@ -142,11 +142,11 @@ export function LockPage() {
             alt="RF Uangku"
             className="mx-auto h-20 w-20 rounded-3xl shadow-2xl shadow-emerald-900/40"
           />
-          <h1 className="mt-4 text-2xl font-extrabold tracking-tight text-white">RF Uangku</h1>
-          <p className="mt-1 text-sm text-slate-400">{APP_TAGLINE}</p>
+          <h1 className="mt-4 text-2xl font-extrabold tracking-tight text-slate-900 dark:text-white">RF Uangku</h1>
+          <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">{APP_TAGLINE}</p>
         </div>
 
-        <div className="rounded-3xl border border-white/10 bg-white/95 p-6 shadow-2xl backdrop-blur dark:bg-slate-900/95">
+        <div className="rounded-3xl border border-slate-200 bg-white p-6 shadow-xl shadow-slate-900/10 backdrop-blur dark:border-white/10 dark:bg-slate-900/95 dark:shadow-2xl">
           <div className="mb-5 flex items-center gap-3">
             <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-emerald-100 text-emerald-700 dark:bg-emerald-950 dark:text-emerald-300">
               {showBiometricSetup ? (
@@ -256,7 +256,7 @@ export function LockPage() {
                     onClick={handleBiometricUnlock}
                   >
                     <Fingerprint className="h-4 w-4" />
-                    Buka dengan fingerprint
+                    Buka dengan sidik jari / wajah
                   </Button>
                   <div className="flex items-center gap-3 text-[11px] font-medium uppercase tracking-wide text-slate-400 dark:text-slate-500">
                     <span className="h-px flex-1 bg-slate-200 dark:bg-slate-700" />
@@ -301,7 +301,7 @@ export function LockPage() {
           )}
 
           <p className="mt-4 text-center text-[10px] leading-relaxed text-slate-400 dark:text-slate-500">
-            Data disimpan lokal di perangkat ini. PIN dan fingerprint hanya mengunci tampilan,
+            Data disimpan lokal di perangkat ini. PIN dan sidik jari / wajah hanya mengunci tampilan,
             bukan enkripsi database.
           </p>
         </div>
@@ -310,7 +310,7 @@ export function LockPage() {
       <ConfirmDialog
         open={showReset}
         title="Reset PIN?"
-        message="PIN dan fingerprint akan dihapus, lalu Anda dapat membuat PIN baru. Data transaksi tetap tersimpan di perangkat. Gunakan opsi ini hanya jika Anda benar-benar lupa PIN."
+        message="PIN dan sidik jari / wajah akan dihapus, lalu Anda dapat membuat PIN baru. Data transaksi tetap tersimpan di perangkat. Gunakan opsi ini hanya jika Anda benar-benar lupa PIN."
         confirmLabel="Reset PIN"
         danger
         onCancel={() => setShowReset(false)}
